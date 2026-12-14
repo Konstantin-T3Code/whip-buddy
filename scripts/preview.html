@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#1b1714">
+<canvas id="c"></canvas>
+<script src="../src/renderer/personality.js"></script>
+<script src="../src/renderer/draw.js"></script>
+<script>
+var poses = [
+  { label: "working", s: { working: true, frame: 1 } },
+  { label: "hit", s: { hurt: 1 } },
+  { label: "coffee", s: { emote: "coffee", frame: 1 } },
+  { label: "eating", s: { emote: "eat", frame: 2, food: "pizza" } },
+  { label: "petted", s: { emote: "pet", frame: 1 } },
+  { label: "party", s: { emote: "party", frame: 3 } },
+  { label: "sleeping", s: { emote: "sleep", frame: 2 } }
+]
+var W = 150, H = 150, c = document.getElementById("c"), k = 2
+c.width = W * poses.length * k; c.height = H * k
+var ctx = c.getContext("2d"); ctx.scale(k, k); ctx.fillStyle = "#1b1714"; ctx.fillRect(0, 0, W * poses.length, H)
+poses.forEach(function (p, i) {
+  ctx.save(); ctx.translate(i * W + 16, 22)
+  BotArt.drawBot(ctx, Object.assign({ hurt: 0, emote: "", frame: 0, working: false, waiting: false, legFrame: 0, lookDir: 0, food: "donut" }, p.s))
+  ctx.restore()
+  ctx.fillStyle = "#cfc6bf"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center"
+  ctx.fillText(p.label, i * W + W / 2, H - 14)
+})
+</script></body></html>

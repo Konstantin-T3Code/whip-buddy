@@ -1,0 +1,153 @@
+# Whip Buddy
+
+![Whip Buddy in different moods](docs/preview.png)
+
+**Your AI agent is thinking way too long? Whip the little guy.**
+
+Whip Buddy is a tiny pixel coworker who sits next to your chats while your AI writes code. He types on his laptop while
+the agent works, throws a party when it's done, falls asleep when you leave, and complains (loudly, in speech bubbles)
+when you crack the whip. Give him coffee and pizza and he'll forgive you.
+
+It started as a joke on my Linux desktop and turned into a little desktop pet for everyone. It's just for fun:
+he never types anything into other apps and never sends anything over the internet.
+
+Runs on **Windows, macOS and Linux**. Speaks **English and German**. *(Deutsch weiter unten.)*
+
+## What he does
+
+- **Whip:** click him (or the tray icon) to grab a whip with real rope physics. Swing the mouse fast: *crack!* He flinches,
+  complains and sometimes runs away, then comes back. Click once to drop the whip.
+- **Lives where you want him:** everywhere, or only inside one app (T3 Code, VS Code, Cursor, a terminal, or any app you name).
+  He hides when you switch to another app.
+- **Personality:** mood goes down when whipped and recovers over time. He drinks coffee, yawns at night, gets grumpy,
+  looks around, waves.
+- **Sleeps** when you're away for a minute and wakes up when you return.
+- **Watches what you do** (rarely comments): YouTube, other AIs, GitHub, music, chat apps …
+  Window titles stay on your computer and are never sent anywhere.
+- **Coffee and food:** hover over him, click the cup or the plate. He gets hungry while you work.
+- **Petting:** move the mouse back and forth over him.
+- **AI status (T3 Code):** types on a laptop while an agent works, shows "!" when it waits for you, and throws a party when it's done.
+- **Break reminder** after ~50 minutes in a row, **daily stats** when you hover, a Santa hat in December.
+- Drag him anywhere; he remembers the spot. When the app shares the screen with another window (tiled side by side),
+  he moves to a top corner so he doesn't sit on your chat input, and remembers a separate spot for that.
+
+## Install
+
+Download the file for your system from [Releases](../../releases):
+
+| System | File |
+|---|---|
+| Windows | `Whip Buddy Setup x.y.z.exe` (or the portable `.exe`) |
+| macOS | `Whip Buddy-x.y.z-universal.dmg` |
+| Linux | `Whip Buddy-x.y.z.AppImage` or `.deb` |
+
+The builds are not code-signed yet:
+- **Windows:** SmartScreen → "More info" → "Run anyway".
+- **macOS:** right-click the app → "Open" the first time. To let him see which window is in front, allow
+  **System Settings → Privacy & Security → Accessibility** for Whip Buddy (the tray menu has a shortcut).
+
+Or run from source (Node.js 20+):
+
+```sh
+git clone https://github.com/Konstantin-T3Code/whip-buddy
+cd whip-buddy
+npm install
+npm start
+```
+
+## Choose where he appears
+
+Tray icon → **Where should he live?** → *Everywhere*, *T3 Code*, *VS Code*, *Cursor*, *Claude*, *Terminal*.
+
+Any other app works too: set `"follow"` in the settings file to a part of the app's name or window title
+(for example `"obsidian"`, `"figma"`, `"slack"`), or run:
+
+```sh
+whip-buddy --cmd=follow --arg=obsidian     # only in Obsidian
+whip-buddy --cmd=follow --arg=always       # everywhere
+```
+
+Settings file:
+- Windows: `%APPDATA%\whip-buddy\settings.json`
+- macOS: `~/Library/Application Support/whip-buddy/settings.json`
+- Linux: `~/.config/whip-buddy/settings.json`
+
+### Let your AI set it up
+
+Using an AI coding agent (Claude Code, Codex, Cursor …)? Just tell it, for example:
+
+> "Install Whip Buddy from github.com/Konstantin-T3Code/whip-buddy and make the bot appear **only in T3 Code**
+> (not in my browser). Language: German. Start it at login."
+
+Everything it needs is in this README: the `follow` setting, `--cmd=lang --arg=de|en|auto`, and the tray option
+"Start at login".
+
+## Commands
+
+The running app accepts commands from a second call, handy for keyboard shortcuts:
+
+```sh
+whip-buddy --cmd=grab        # grab / drop the whip
+whip-buddy --cmd=toggle      # show / hide
+whip-buddy --cmd=coffee | feed | pet | celebrate | stats | flee | crack
+whip-buddy --cmd=emote --arg=coffee|grumpy|happy|wave|look|yawn|sleep|party|stretch|hungry
+whip-buddy --cmd=follow --arg=<app>
+whip-buddy --cmd=lang --arg=de|en|auto
+whip-buddy --cmd=quit
+```
+
+(From source: `npx electron . --cmd=grab`.)
+
+## Platform notes
+
+| | Active window detection | Notes |
+|---|---|---|
+| Windows 10/11 | ✅ (PowerShell + user32) | |
+| macOS | ✅ (needs Accessibility permission) | without it he stays on the desktop |
+| Linux X11 | ✅ (`xprop`, `xwininfo`) | needs a compositor for transparency |
+| Linux Hyprland | ✅ (`hyprctl`) | window rules are added automatically |
+| Linux Sway | ✅ (`swaymsg`) | |
+| GNOME / KDE on Wayland | ❌ | these desktops don't tell apps which window is active, so he stays on the desktop ("Everywhere") |
+
+On Linux Wayland the app runs through XWayland, because only there can it place its own windows.
+
+## Build
+
+```sh
+npm run dist:linux   # AppImage + deb
+npm run dist:win     # NSIS installer + portable exe (run on Windows)
+npm run dist:mac     # universal dmg (run on macOS)
+```
+
+`ci/build.yml` is a ready GitHub Actions workflow that builds all three on every `v*` tag. To use it, move it to `.github/workflows/`.
+
+## Privacy
+
+Everything stays on your computer. No network access, no telemetry. The AI status comes from reading T3 Code's
+local database read-only (`~/.t3/userdata/statev2.sqlite`), if it exists.
+
+## Credits & license
+
+MIT. Whip physics and crack sounds from [badclaude](https://github.com/VibeWhip/badclaude) (MIT), see [NOTICE.md](NOTICE.md).
+Not affiliated with Anthropic or T3 Code.
+
+---
+
+## Deutsch
+
+**Deine KI braucht mal wieder ewig? Dann gib dem Kleinen die Peitsche.**
+
+Whip Buddy ist ein kleiner Pixel-Mitarbeiter, der neben deinen Chats sitzt, während deine KI programmiert. Er tippt mit,
+solange der Agent arbeitet, feiert, wenn er fertig ist, schläft ein, wenn du weg bist, und beschwert sich in Sprechblasen,
+wenn die Peitsche knallt. Mit Kaffee und Pizza verzeiht er dir alles. Nur zum Spaß: Er tippt nie etwas in andere
+Programme und schickt nichts ins Internet.
+
+- **Installieren:** Datei für dein System unter [Releases](../../releases) herunterladen (siehe Tabelle oben).
+- **Sprache:** Tray-Symbol → *Sprache* → Deutsch (oder `--cmd=lang --arg=de`).
+- **Wo er auftaucht:** Tray-Symbol → *Wo soll er sein?* → *Überall* oder nur in einer App (T3 Code, VS Code, Cursor …).
+  Jede andere App geht auch: `--cmd=follow --arg=obsidian` oder `"follow"` in der `settings.json` setzen.
+- **Sag es einfach deiner KI**, zum Beispiel:
+  > „Installiere Whip Buddy von github.com/Konstantin-T3Code/whip-buddy. Der Bot soll **nur in T3 Code** erscheinen,
+  > nicht im Browser. Sprache Deutsch, beim Anmelden starten.“
+- **Bedienung:** Klick auf ihn = Peitsche nehmen, schnell schwingen = Knall, einmal klicken = fallen lassen.
+  Ziehen = verschieben. Ist das Fenster neben einem anderen gekachelt, sitzt er oben in der Ecke statt vor dem Chat. Drüberfahren = Tasse und Teller. Maus hin und her = streicheln.
