@@ -33,20 +33,13 @@ Runs on **Windows, macOS and Linux**. Speaks **English and German**. *(Deutsch w
 
 ## Install
 
-Download the file for your system from [Releases](../../releases):
+**Linux:** download `Whip-Buddy-x.y.z.AppImage` from [Releases](../../releases), make it executable and run it.
 
-| System | File |
-|---|---|
-| Windows | `Whip Buddy Setup x.y.z.exe` (or the portable `.exe`) |
-| macOS | `Whip Buddy-x.y.z-universal.dmg` |
-| Linux | `Whip Buddy-x.y.z.AppImage` or `.deb` |
+**Windows and macOS:** ready-made installers are coming soon. Until then, run it from source (below), it takes a minute.
+(Builds are not code-signed: on Windows click "More info" → "Run anyway"; on macOS right-click → "Open" the first time.
+To let him see which window is in front on macOS, allow **System Settings → Privacy & Security → Accessibility**.)
 
-The builds are not code-signed yet:
-- **Windows:** SmartScreen → "More info" → "Run anyway".
-- **macOS:** right-click the app → "Open" the first time. To let him see which window is in front, allow
-  **System Settings → Privacy & Security → Accessibility** for Whip Buddy (the tray menu has a shortcut).
-
-Or run from source (Node.js 20+):
+Run from source (Node.js 22+):
 
 ```sh
 git clone https://github.com/Konstantin-T3Code/whip-buddy
