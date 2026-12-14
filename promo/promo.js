@@ -8,31 +8,31 @@
   canvas.width = W; canvas.height = H
   var ctx = canvas.getContext("2d")
   var FONT = '"Liberation Sans", "Noto Sans", sans-serif'
-  var DURATION = 32
+  var DURATION = 24.5
 
   // the whip runs on a simulated clock
   var simT = 0
   Date.now = function () { return simT * 1000 }
 
   var captions = [
-    [0.2, 3.2, "Your AI agent is", "taking forever?"],
-    [3.2, 9.0, "Grab the", "whip."],
-    [9.0, 12.0, "He'll go faster.", "Mostly."],
-    [12.0, 17.6, "Give him coffee.", "Or pizza."],
-    [17.6, 20.2, "Pet him when", "he's been good."],
-    [20.2, 23.6, "He celebrates when", "your AI is done."],
-    [23.6, 26.0, "And naps when", "you're away."]
+    [0.1, 2.5, "Your AI agent is", "taking forever?"],
+    [2.5, 6.6, "Grab the", "whip."],
+    [6.6, 8.9, "He'll go faster.", "Mostly."],
+    [8.9, 13.0, "Give him coffee.", "Or pizza."],
+    [13.0, 15.0, "Pet him when", "he's been good."],
+    [15.0, 17.6, "He celebrates when", "your AI is done."],
+    [17.6, 19.5, "And naps when", "you're away."]
   ]
   var bubbles = [
-    [9.15, 10.7, "I'm outta here!"],
-    [11.55, 12.55, "Okay, okay, I'm back."],
-    [12.6, 14.5, "Coffee! You're the best!"],
-    [14.9, 17.5, "Pizza! Best boss in the world!"],
-    [18.3, 20.1, "Hehe, that tickles!"],
-    [20.5, 23.4, "Done, boss!"]
+    [6.75, 7.7, "I'm outta here!"],
+    [8.3, 9.0, "Okay, okay, I'm back."],
+    [9.15, 10.8, "Coffee! You're the best!"],
+    [11.1, 12.9, "Pizza! Best boss in the world!"],
+    [13.4, 15.0, "Hehe, that tickles!"],
+    [15.25, 17.4, "Done, boss!"]
   ]
   var hitLines = ["Yes boss, I'll go faster!", "Ouch! I'm on it, boss!", "The union has been informed."]
-  var swings = [4.3, 5.6, 7.0], SWING = 0.22, AMP = 260
+  var swings = [3.3, 4.3, 5.3], SWING = 0.22, AMP = 260
   var WS = 1.6   // whip drawing scale (sim units → pixels)
   var cracks = []
   window.cracks = cracks
@@ -65,7 +65,7 @@
   }
 
   function stepWhip(t) {
-    var WHIP_IN = 3.4, WHIP_DROP = 8.4
+    var WHIP_IN = 2.6, WHIP_DROP = 6.0
     if (t < WHIP_IN) return
     while (simT < t) {
       simT += 1 / 60
@@ -129,9 +129,9 @@
 
   function appWindow(t) {
     var x = 80, y = 600, w = 920, h = 1000
-    var dim = t > 23.6 && t < 26 ? 0.55 : 1
+    var dim = t > 17.6 && t < 19.5 ? 0.55 : 1
     ctx.save()
-    ctx.globalAlpha = (t < 26 ? 1 : clamp(1 - (t - 26) / 0.5, 0, 1)) * dim
+    ctx.globalAlpha = (t < 19.5 ? 1 : clamp(1 - (t - 19.5) / 0.5, 0, 1)) * dim
     rrect(x, y, w, h, 34); ctx.fillStyle = "#161b22"; ctx.fill()
     ctx.lineWidth = 3; ctx.strokeStyle = "#30363d"; ctx.stroke()
     ctx.fillStyle = "#ff5f57"; ctx.beginPath(); ctx.arc(x + 50, y + 48, 12, 0, 7); ctx.fill()
@@ -146,7 +146,7 @@
     ctx.fillStyle = "#ffffff"; ctx.font = "38px " + FONT
     ctx.fillText("Build me a landing page", x + 362, y + 214)
     // agent message
-    var done = t >= 20.2
+    var done = t >= 15.0
     rrect(x + 50, y + 300, done ? 680 : 360, 100, 26); ctx.fillStyle = "#21262d"; ctx.fill()
     if (done) {
       ctx.fillStyle = "#3fb950"; ctx.font = "bold 38px " + FONT
@@ -173,21 +173,21 @@
 
   function botPos(t) {
     var x = BASE_X, y = BASE_Y, dir = 1, running = false, rot = 0
-    if (t >= 9.2 && t < 10.0) { x = BASE_X + 420 * outCubic((t - 9.2) / 0.8); running = true; rot = 7 }
-    else if (t >= 10.0 && t < 10.9) x = BASE_X + 420
-    else if (t >= 10.9 && t < 11.8) { x = BASE_X + 420 - 420 * inOutQuad((t - 10.9) / 0.9); running = true; dir = -1; rot = -3 }
+    if (t >= 6.7 && t < 7.4) { x = BASE_X + 420 * outCubic((t - 6.7) / 0.7); running = true; rot = 7 }
+    else if (t >= 7.4 && t < 7.7) x = BASE_X + 420
+    else if (t >= 7.7 && t < 8.5) { x = BASE_X + 420 - 420 * inOutQuad((t - 7.7) / 0.8); running = true; dir = -1; rot = -3 }
     return { x: x, y: y, running: running, rot: rot }
   }
 
   function botState(t) {
     var s = { emote: "", frame: Math.floor(t / 0.3), working: true, waiting: false, legFrame: 0, lookDir: 0, food: "pizza", christmas: false, newYear: false, hurt: 0 }
-    if (t >= 9.0) s.working = false
-    if (t >= 12.0 && t < 14.6) { s.emote = "coffee"; s.frame = Math.floor((t - 12.0) / 0.3) }
-    else if (t >= 14.6 && t < 17.6) { s.emote = "eat"; s.frame = Math.floor((t - 14.6) / 0.3) }
-    else if (t >= 18.0 && t < 20.2) { s.emote = "pet"; s.frame = Math.floor((t - 18.0) / 0.3) }
-    else if (t >= 20.2 && t < 23.6) { s.emote = "party"; s.frame = Math.floor((t - 20.2) / 0.3) }
-    else if (t >= 23.6 && t < 26.0) { s.emote = "sleep"; s.frame = Math.floor((t - 23.6) / 0.5) }
-    else if (t >= 26.0) { s.emote = "wave"; s.frame = Math.floor((t - 26.0) / 0.3) }
+    if (t >= 6.6) s.working = false
+    if (t >= 8.9 && t < 10.9) { s.emote = "coffee"; s.frame = Math.floor((t - 8.9) / 0.3) }
+    else if (t >= 10.9 && t < 13.0) { s.emote = "eat"; s.frame = Math.floor((t - 10.9) / 0.22) }
+    else if (t >= 13.2 && t < 15.0) { s.emote = "pet"; s.frame = Math.floor((t - 13.2) / 0.3) }
+    else if (t >= 15.0 && t < 17.6) { s.emote = "party"; s.frame = Math.floor((t - 15.0) / 0.3) }
+    else if (t >= 17.6 && t < 19.5) { s.emote = "sleep"; s.frame = Math.floor((t - 17.6) / 0.4) }
+    else if (t >= 19.5) { s.emote = "wave"; s.frame = Math.floor((t - 19.5) / 0.3) }
     else if (t >= 9.0 && t < 12.0) s.lookDir = 0
     return s
   }
@@ -206,7 +206,7 @@
 
   function speech(t, bx, by) {
     var all = bubbles.slice()
-    for (var i = 0; i < cracks.length && i < hitLines.length; i++) all.push([cracks[i] + 0.05, (cracks[i + 1] || cracks[i] + 1.7) , hitLines[i]])
+    for (var i = 0; i < cracks.length && i < hitLines.length; i++) all.push([cracks[i] + 0.05, Math.min(cracks[i + 1] || 99, cracks[i] + 1.2) , hitLines[i]])
     for (var j = 0; j < all.length; j++) {
       var b = all[j]
       if (t < b[0] || t > b[1]) continue
@@ -237,35 +237,35 @@
 
   function interactions(t, bx, by) {
     // cup and plate appear on hover; the cursor clicks them
-    if (t >= 11.7 && t < 15.2) {
-      var a = fade(t, 11.7, 15.2, 0.2)
+    if (t >= 8.6 && t < 11.4) {
+      var a = fade(t, 8.6, 11.4, 0.2)
       ctx.save(); ctx.globalAlpha = a
       ctx.save(); ctx.translate(bx, by); ctx.scale(S, S)
       BotArt.drawPlate(ctx, 96, 22, 1); BotArt.drawCup(ctx, 98, 0, 1)
       ctx.restore(); ctx.restore()
       var cup = { x: bx + 108 * S, y: by + 10 * S }, plate = { x: bx + 107 * S, y: by + 32 * S }
       var p
-      if (t < 12.0) { var k = outCubic((t - 11.7) / 0.3); p = { x: 980 + (cup.x - 980) * k, y: 1100 + (cup.y - 1100) * k } }
-      else if (t < 14.3) p = cup
-      else if (t < 14.6) { var k2 = inOutQuad((t - 14.3) / 0.3); p = { x: cup.x, y: cup.y + (plate.y - cup.y) * k2 } }
+      if (t < 8.9) { var k = outCubic((t - 8.6) / 0.3); p = { x: 980 + (cup.x - 980) * k, y: 1100 + (cup.y - 1100) * k } }
+      else if (t < 10.6) p = cup
+      else if (t < 10.9) { var k2 = inOutQuad((t - 10.6) / 0.3); p = { x: cup.x, y: cup.y + (plate.y - cup.y) * k2 } }
       else p = plate
-      var press = (t >= 11.98 && t < 12.12) || (t >= 14.58 && t < 14.72)
+      var press = (t >= 8.88 && t < 9.02) || (t >= 10.88 && t < 11.02)
       cursor(p.x, p.y, press)
     }
     // petting: cursor wiggles over his head
-    if (t >= 17.6 && t < 20.2) {
-      var w = Math.sin((t - 17.6) * 16) * 110
+    if (t >= 13.0 && t < 15.0) {
+      var w = Math.sin((t - 13.0) * 16) * 110
       cursor(bx + 59 * S + w, by + 50 * S, false)
     }
   }
 
   function endCard(t) {
-    if (t < 25.8) return
-    var a = clamp((t - 25.8) / 0.5, 0, 1)
+    if (t < 19.3) return
+    var a = clamp((t - 19.3) / 0.5, 0, 1)
     ctx.save()
     ctx.globalAlpha = a
     var s = botState(t)
-    var jump = jumpAt(t, [26.1])
+    var jump = jumpAt(t, [19.6])
     drawBuddy(t, W / 2 - 59 * 6.5, 560, 6.5, s, 0, 0, jump)
     ctx.textAlign = "center"
     ctx.fillStyle = "#e8875f"; ctx.font = "bold 150px " + FONT
@@ -286,15 +286,15 @@
     var t = i / FPS
     stepWhip(t)
     background(t)
-    if (t < 26.3) {
+    if (t < 19.8) {
       ctx.save()
-      ctx.globalAlpha = t < 26 ? 1 : clamp(1 - (t - 26) / 0.3, 0, 1)
+      ctx.globalAlpha = t < 19.5 ? 1 : clamp(1 - (t - 19.5) / 0.3, 0, 1)
       caption(t)
       appWindow(t)
       var p = botPos(t), s = botState(t), hs = hurtAt(t)
       s.hurt = hs.hurt
       if (p.running) s.legFrame = Math.floor(t / 0.09) % 2
-      var jump = jumpAt(t, [20.25, 21.5, 22.7])
+      var jump = jumpAt(t, [15.05, 16.1, 17.0])
       drawBuddy(t, p.x, p.y, S, s, p.rot, hs.shake, jump)
       // snooze dims the room
       interactions(t, p.x, p.y)
